@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Romantismo e Realismo na Literatura Russa</title>
+<meta name="claude:search" content="Site interativo de uma exposição escolar sobre o Romantismo e o Realismo na literatura russa. A página apresenta os dois movimentos lado a lado, compara suas características, lista autores e obras, traz um quiz e uma urna de votação com martelo de juiz. Visual dividido em bordô e tons terrosos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{--bord:#6b1527;--bord2:#8e2238;--vinho:#3d0b17;--terra:#6b4a2b;--ocre:#c28a3a;--musgo:#5a6032;--bege:#e8dcc4;
+--bg:#f5f1ee;--ink:#2a1d19;--card:#ffffff;--line:#d9cfc9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1311;--ink:#efe6df;--card:#261a17;--line:#43332e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1311;--ink:#efe6df;--card:#261a17;--line:#43332e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Literata,Georgia,serif}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .5em}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:92vh}
+.half{display:flex;flex-direction:column;justify-content:center;padding:48px clamp(20px,5vw,64px);color:#fff}
+.rom{background:radial-gradient(circle at 20% 20%,var(--bord2),var(--bord) 45%,var(--vinho))}
+.rea{background:linear-gradient(160deg,var(--terra),#4a3320 60%,#33361b);color:var(--bege)}
+.half h1{font-size:clamp(2.4rem,6vw,4.4rem)}
+.half p{max-width:30ch;margin:0 0 1.2em}
+.half .btn{align-self:flex-start}
+.rea{align-items:flex-end;text-align:right}.rea .btn{align-self:flex-end}
+.titulo{grid-column:1/-1;text-align:center;padding:28px 20px 0;background:var(--vinho);color:var(--bege);font-size:1rem}
+.btn{border:2px solid currentColor;background:transparent;color:inherit;padding:10px 20px;border-radius:999px;text-decoration:none;display:inline-block}
+.btn:hover{background:rgba(255,255,255,.14)}
+.lead{max-width:62ch;font-size:1.1rem}
+.cmp{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:14px 18px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th:nth-child(2){background:var(--bord);color:#fff}th:nth-child(3){background:var(--terra);color:var(--bege)}
+th:first-child{width:22%}
+tr:last-child td{border-bottom:0}
+.autores{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:12px;overflow:hidden}
+.col{padding:32px clamp(18px,3vw,36px)}
+.col.r{background:var(--bord);color:#fff}.col.e{background:var(--terra);color:var(--bege)}
+.col ul{list-style:none;padding:0;margin:0}
+.col li{padding:12px 0;border-top:1px solid rgba(255,255,255,.25)}
+.col li b{font-family:Gloock,serif;font-weight:400;font-size:1.15rem;display:block}
+.col small{opacity:.85;font-size:.92rem}
+.quiz,.vote{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{text-align:left;padding:12px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--ocre)}
+.opt.ok{background:#2f6b3a;color:#fff;border-color:#2f6b3a}
+.opt.no{background:#8a2a2a;color:#fff;border-color:#8a2a2a}
+.fb{min-height:3.2em;font-style:italic}
+.prog{font-size:.95rem;opacity:.8}
+.next{background:var(--ink);color:var(--bg);border:0;padding:10px 22px;border-radius:999px}
+.urna{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:stretch;margin-top:20px}
+.voto{border:0;border-radius:14px;padding:26px 14px;font-family:Gloock,serif;font-size:1.5rem;color:#fff;min-height:150px}
+.voto.r{background:var(--bord)}.voto.e{background:var(--terra);color:var(--bege)}
+.voto small{display:block;font:400 .95rem Literata,serif;margin-top:8px;opacity:.9}
+.voto:active{transform:scale(.98)}
+.gav{font-size:3.2rem;align-self:center;display:inline-block;transform-origin:80% 80%}
+.gav.bate{animation:bate .6s ease-out}
+@keyframes bate{0%{transform:rotate(-40deg)}40%{transform:rotate(20deg)}60%{transform:rotate(-10deg)}100%{transform:rotate(0)}}
+.barra{display:flex;height:34px;border-radius:999px;overflow:hidden;margin:22px 0 8px;background:var(--line)}
+.barra i{display:block;transition:width .6s;background:var(--bord)}.barra i+i{background:var(--terra)}
+.ver{font-family:Gloock,serif;font-size:1.4rem;min-height:1.6em}
+.mini{background:none;border:0;text-decoration:underline;color:inherit;opacity:.75;padding:4px 0}
+footer{padding:32px 20px 48px;text-align:center;font-size:.9rem;opacity:.8}
+@media (max-width:760px){.split,.autores{grid-template-columns:1fr}.half{min-height:44vh}.rea{align-items:flex-start;text-align:left}.rea .btn{align-self:flex-start}.urna{grid-template-columns:1fr}.gav{justify-self:center}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gav.bate{animation:none}.barra i{transition:none}}
+</style>
+</head>
+<body>
+<header class="split">
+  <div class="titulo">Exposição de LMIS · ETEC de Peruíbe · 2026</div>
+  <div class="half rom">
+    <h1>Romantismo Russo</h1>
+    <p>Emoção, imaginação e natureza. A literatura que olha para dentro.</p>
+    <a class="btn" href="#comparar">Ver características</a>
+  </div>
+  <div class="half rea">
+    <h1>Realismo Russo</h1>
+    <p>Sociedade, conflito e consciência. A literatura que olha para a vida como ela é.</p>
+    <a class="btn" href="#autores">Ver autores</a>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Dois jeitos de ler a Rússia do século XIX</h2>
+    <p class="lead">Nesta exposição, a sala se divide em dois ambientes: o lado bordô é o Romantismo, o lado terroso é o Realismo. Este site acompanha o tour: compare os movimentos, conheça os escritores, teste seus conhecimentos e, no final, dê o seu veredito.</p>
+  </div>
+</section>
+
+<section id="comparar" style="padding-top:0">
+  <div class="wrap">
+    <h2>Lado a lado</h2>
+    <div class="cmp">
+      <table>
+        <tr><th></th><th>Romantismo</th><th>Realismo</th></tr>
+        <tr><td><b>Foco</b></td><td>Sentimentos, subjetividade e imaginação</td><td>Objetividade e representação fiel da realidade</td></tr>
+        <tr><td><b>Olhar sobre o ser humano</b></td><td>Idealizado, movido pela emoção</td><td>Complexo, com conflitos psicológicos e morais</td></tr>
+        <tr><td><b>Sociedade</b></td><td>Fundo para o drama pessoal; fuga para a natureza e o passado</td><td>Objeto de crítica: desigualdade, pobreza, hipocrisia</td></tr>
+        <tr><td><b>Atmosfera</b></td><td>Intimista, sentimental, artística</td><td>Sóbria, reflexiva, cotidiana</td></tr>
+        <tr><td><b>Cores da sala</b></td><td>Bordô, vinho, vermelho-escuro</td><td>Marrom, bege, ocre, verde-musgo</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="autores" style="padding-top:0">
+  <div class="wrap">
+    <h2>Escritores e obras</h2>
+    <div class="autores">
+      <div class="col r">
+        <h3>Romantismo</h3>
+        <ul>
+          <li><b>Aleksandr Púchkin</b><small>Eugênio Oneguin (1833), A Dama de Espadas (1834)</small></li>
+          <li><b>Mikhail Liérmontov</b><small>Um Herói do Nosso Tempo (1840)</small></li>
+          <li><b>Vassíli Jukóvski</b><small>Poeta e tradutor, referência do primeiro Romantismo russo</small></li>
+        </ul>
+      </div>
+      <div class="col e">
+        <h3>Realismo</h3>
+        <ul>
+          <li><b>Fiódor Dostoiévski</b><small>Crime e Castigo (1866), Os Irmãos Karamázov (1880)</small></li>
+          <li><b>Liev Tolstói</b><small>Guerra e Paz (1869), Anna Kariênina (1877)</small></li>
+          <li><b>Ivan Turguêniev</b><small>Pais e Filhos (1862)</small></li>
+          <li><b>Anton Tchékhov</b><small>Contos e peças, como O Jardim das Cerejeiras (1904)</small></li>
+        </ul>
+      </div>
+    </div>
+    <p><small>As fronteiras entre os movimentos não são rígidas: Púchkin e Liérmontov, por exemplo, também abriram caminho para o Realismo.</small></p>
+  </div>
+</section>
+
+<section id="quiz" style="padding-top:0">
+  <div class="wrap">
+    <h2>Teste seus conhecimentos</h2>
+    <div class="quiz" id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="veredito" style="padding-top:0">
+  <div class="wrap">
+    <h2>O veredito</h2>
+    <p class="lead">Qual movimento mais chamou a sua atenção? Escolha, e o martelo decide.</p>
+    <div class="vote">
+      <div class="urna">
+        <button class="voto r" id="vr">Romantismo<small id="cr">0 votos</small></button>
+        <span class="gav" id="gav" aria-hidden="true">🔨</span>
+        <button class="voto e" id="ve">Realismo<small id="ce">0 votos</small></button>
+      </div>
+      <div class="barra" role="img" aria-label="Proporção de votos"><i id="br" style="width:50%"></i><i id="be" style="width:50%"></i></div>
+      <div class="ver" id="ver" aria-live="polite">Nenhum voto ainda.</div>
+      <p><small>Os votos ficam salvos neste computador (neste navegador), que é o da mesa central.</small></p>
+      <button class="mini" id="zerar">Zerar votação</button>
+    </div>
+  </div>
+</section>
+
+<footer>Relatório de LMIS · Planejamento da exposição sobre a Literatura Russa · ETEC de Peruíbe · 2026</footer>
+
+<script>
+(function(){
+var Q=[
+{q:"Qual movimento valoriza principalmente os sentimentos e a imaginação?",o:["Romantismo","Realismo"],a:0,f:"Isso mesmo: o Romantismo parte da emoção e da subjetividade."},
+{q:"Qual autor escreveu Crime e Castigo?",o:["Aleksandr Púchkin","Fiódor Dostoiévski","Ivan Turguêniev"],a:1,f:"Dostoiévski publicou o romance em 1866, mergulhando nos conflitos psicológicos."},
+{q:"Quais cores representam o lado do Realismo na sala?",o:["Tons de bordô","Tons terrosos"],a:1,f:"Marrom, bege, ocre e verde-musgo lembram a realidade cotidiana."},
+{q:"Qual obra de Tolstói retrata a Rússia durante as guerras napoleônicas?",o:["Guerra e Paz","Anna Kariênina","Pais e Filhos"],a:0,f:"Guerra e Paz foi publicada em 1869."},
+{q:"Qual destas é uma preocupação típica do Realismo?",o:["Idealizar o amor e a natureza","Criticar desigualdades sociais"],a:1,f:"O Realismo observa e critica a sociedade."}
+];
+var i=0,pts=0,box=document.getElementById('quiz');
+function show(){
+ if(i>=Q.length){box.innerHTML='<h3>Você acertou '+pts+' de '+Q.length+'</h3><p>'+(pts>=4?'Excelente! Agora dê o seu veredito.':'Dê outra volta pela sala e tente de novo.')+'</p><button class="next" id="rf">Refazer o quiz</button>';
+  document.getElementById('rf').onclick=function(){i=0;pts=0;show()};return}
+ var q=Q[i],h='<div class="prog">Pergunta '+(i+1)+' de '+Q.length+'</div><h3>'+q.q+'</h3><div class="opts">';
+ q.o.forEach(function(t,k){h+='<button class="opt" data-k="'+k+'">'+t+'</button>'});
+ box.innerHTML=h+'</div><div class="fb" id="fb"></div>';
+ box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+  var k=+b.dataset.k,all=box.querySelectorAll('.opt');
+  all.forEach(function(x){x.disabled=true});
+  all[q.a].classList.add('ok');
+  if(k===q.a){pts++;document.getElementById('fb').textContent='Correto! '+q.f}
+  else{b.classList.add('no');document.getElementById('fb').textContent='Quase. '+q.f}
+  var n=document.createElement('button');n.className='next';n.textContent=i<Q.length-1?'Próxima pergunta':'Ver resultado';
+  n.onclick=function(){i++;show()};box.appendChild(n);n.focus();
+ }});
+}
+show();
+
+var KEY='lmis-votos',v={r:0,e:0},z=false;
+try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s.r==='number'&&typeof s.e==='number')v=s}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}
+function pl(n){return n+(n===1?' voto':' votos')}
+function draw(){
+ var t=v.r+v.e,pr=t?Math.round(v.r/t*100):50;
+ document.getElementById('cr').textContent=pl(v.r);
+ document.getElementById('ce').textContent=pl(v.e);
+ document.getElementById('br').style.width=pr+'%';
+ document.getElementById('be').style.width=(100-pr)+'%';
+ document.getElementById('ver').textContent=!t?'Nenhum voto ainda.':v.r===v.e?'Empate! O público está dividido.':(v.r>v.e?'Veredito até agora: Romantismo ('+pr+'%)':'Veredito até agora: Realismo ('+(100-pr)+'%)');
+}
+function votar(k){
+ v[k]++;save();draw();
+ var g=document.getElementById('gav');g.classList.remove('bate');void g.offsetWidth;g.classList.add('bate');
+}
+document.getElementById('vr').onclick=function(){votar('r')};
+document.getElementById('ve').onclick=function(){votar('e')};
+var zb=document.getElementById('zerar');
+zb.onclick=function(){
+ if(!z){z=true;zb.textContent='Clique de novo para confirmar';setTimeout(function(){z=false;zb.textContent='Zerar votação'},4000);return}
+ v={r:0,e:0};save();draw();z=false;zb.textContent='Zerar votação';
+};
+draw();
+})();
+</script>
+</body>
+</html>
